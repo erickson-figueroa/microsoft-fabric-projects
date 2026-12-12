@@ -24,6 +24,7 @@ Most projects have a companion video on the YouTube playlist
 | # | Project | What it shows | Stack |
 |---|---|---|---|
 | 01 | [Sales analytics on a Fabric F0 capacity](projects/01-fabric-f0-sales-analytics/) | A complete sales analytics solution on the pay as you go F0 capacity: raw files in Azure, OneLake shortcut, Spark SQL ETL, Direct Lake model, Power BI report, Copilot and CI/CD | ADLS Gen2, OneLake, Lakehouse, Spark SQL, Direct Lake, Power BI, Copilot, GitHub |
+| 02 | [Chicago public safety lakehouse](chicago-public-safety-lakehouse/) | A daily medallion lakehouse over real City of Chicago crime records: incremental load with watermark and Delta MERGE, data quality rules with quarantine, bronze silver gold layers, Direct Lake model and Power BI report | Microsoft Fabric, Lakehouse, Data Factory, PySpark, Spark SQL, Delta, Direct Lake, Power BI |
 
 ## How each project is organized
 
