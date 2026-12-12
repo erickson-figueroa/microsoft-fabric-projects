@@ -48,7 +48,7 @@ projects/NN-project-name/
 ## About OneCore Data
 
 OneCore Data is the data engineering practice of Erickson Figueroa, a Data Engineer with more than 14 years of
-experience, focused on Microsoft Fabric, the data side of Azure, Azure Databricks and AI on top of governed data.
+experience, focused on Microsoft Fabric, the data side of Azure, Legacy SQL Server Stack, Azure Databricks and AI on top of governed data.
 
 - YouTube: [@onecoredata](https://www.youtube.com/@onecoredata)
 - LinkedIn newsletter: [OneCore Data](https://www.linkedin.com/newsletters/onecore-data-7535832173644390401/)
