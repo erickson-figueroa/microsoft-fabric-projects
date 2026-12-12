@@ -8,15 +8,15 @@
 | DetallesComisionesMatrizSistema | Operator ERP: commission details | CSV |
 | RecargaPrepago | Prepaid recharges | CSV |
 | FechaSimcardRecibido | SIM cards received by each point of sale | CSV |
-| ColmadosConSimcard | Points of sale with SIM card stock | CSV |
-| ListadoColmados | Master list of points of sale | CSV |
+| PuntosVentaConSimcard | Points of sale with SIM card stock | CSV |
+| ListadoPuntosVenta | Master list of points of sale | CSV |
 | VentasEquipos | Equipment sales (dealer system) | CSV |
 | CostosEquipos | Equipment costs (dealer system) | CSV |
 | Promotores, ReporteDePromotores | Field promoters and their reports | CSV |
 | Localidades | Branches and locations | CSV |
 | Activation events | Internal field sales system, one event per new SIM activation | TXT (complex layout) |
 
-"Colmado" is the Dominican name for the small neighborhood stores that act as points of sale. Folder names are kept as in
+Folder names are kept as in
 production; folders that carried the client's name are shown as `...CONFIDENCIAL`.
 
 ## From source to model

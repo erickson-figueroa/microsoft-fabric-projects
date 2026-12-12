@@ -14,7 +14,7 @@ filters and commission rules are confidential; what is described here is what ea
 | **$ Monto Negativo** | Outflows: activation cost + SIM card cost + point of sale commission + charge back |
 | $ Costo Activación | Cost charged for each activation |
 | $ Costo Sim Card (Costo Sim Card Activado) | Cost of the SIM cards that were activated |
-| $ Comisión Punto Venta (Comisión Colmado) | Commission the dealer pays out to the authorized points of sale and distributors |
+| $ Comisión Punto Venta | Commission the dealer pays out to the authorized points of sale and distributors |
 | $ Charge Back | Commissions the operator takes back when a line does not meet the conditions after activation |
 | **Diferencia** | Monto Positivo minus Monto Negativo: the net result, shown green with a check when positive |
 | % Montos | Share of positive and negative amounts over the total |
@@ -38,7 +38,7 @@ filters and commission rules are confidential; what is described here is what ea
 
 | Measure | Meaning |
 |---|---|
-| # Puntos de Venta con Sim Card (# Colmados con Sim Card) | Points of sale holding SIM card stock |
+| # Puntos de Venta con Sim Card | Points of sale holding SIM card stock |
 | % Puntos de Venta con Sim Card | Points of sale with stock over all points of sale |
 | # Puntos de Venta Activos | Points of sale with activity in the period |
 | Total Punto Venta | Points of sale on the map after filters |
