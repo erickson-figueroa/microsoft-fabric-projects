@@ -1,0 +1,5 @@
+{
+  "_comment": "One entry per SharePoint source folder. Real column lists are client specific and not published.",
+  "RecargaPrepago": ["ColumnA", "ColumnB", "ColumnC"],
+  "VentasEquipos": ["ColumnA", "ColumnB"]
+}
