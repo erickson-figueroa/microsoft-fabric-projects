@@ -4,7 +4,7 @@
 
 **Real client project, delivered as a freelance engagement in 2025. Client name withheld.** [Leer en español](README.es.md)
 
-The largest authorized dealer of a leading telecom operator received weekly raw files from **9 systems**, including
+The largest authorized dealer of the leading telecom operator in the Dominican Republic received weekly raw files from **9 systems**, including
 the operator's ERP, in a SharePoint site. Some tables weighed **10 to 20 GB per week**. People downloaded them by hand,
 kept backups, deleted old ones and watched every run, until the site ran out of space and the process could not be
 managed anymore.

@@ -12,4 +12,5 @@
 | Retries with `Until` and owner emails per source | Transient copy errors fix themselves; real errors reach the right person | More emails during incidents, mitigated by `NotifyTo` per source |
 | Delete processed files only after presentation loads | Nothing is lost on failure; the next run starts from the same files | Storage holds a week of files until the run succeeds |
 | Warehouse for the star schema | Clear separation between ETL work and reporting; cross database query from the SQL database | One more item to secure and monitor |
+| Separate DEV and PROD workspaces | Development and tests never touch what the sales team uses; UAT runs in production before go live | Deployment step between workspaces for every change |
 | F2 capacity | The data reduction and incremental loads keep the weekly run within its limits | Large backfills are scheduled outside business hours |

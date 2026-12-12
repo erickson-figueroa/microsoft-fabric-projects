@@ -1,7 +1,7 @@
 # Confidentiality
 
 This is a real project delivered as a freelance engagement for a confidential client: the largest authorized dealer of
-a leading telecom operator, with a nationwide network of points of sale and distributors.
+the leading telecom operator in the Dominican Republic, with a nationwide network of points of sale and distributors.
 
 To respect the client's confidentiality:
 

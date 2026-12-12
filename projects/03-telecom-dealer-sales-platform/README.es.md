@@ -5,7 +5,7 @@
 **Proyecto real con un cliente, entregado como freelance en 2025. Nombre del cliente confidencial.**
 [Read in English](README.md)
 
-El dealer autorizado más grande de una de las principales operadoras de telecomunicaciones recibía cada semana archivos
+El dealer autorizado más grande de la principal operadora de telecomunicaciones de República Dominicana recibía cada semana archivos
 crudos de **9 sistemas**, incluido el ERP de la operadora, en un sitio de SharePoint. Algunas tablas pesaban **entre 10 y
 20 GB por semana**. Las personas los descargaban a mano, guardaban respaldos, borraban los viejos y vigilaban cada
 corrida, hasta que el sitio se quedó sin espacio y el proceso dejó de ser manejable.

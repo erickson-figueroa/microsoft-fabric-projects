@@ -16,7 +16,7 @@
 | Localidades | Branches and locations | CSV |
 | Activation events | Internal field sales system, one event per new SIM activation | TXT (complex layout) |
 
-"Colmado" is the local name for the small neighborhood stores that act as points of sale. Folder names are kept as in
+"Colmado" is the Dominican name for the small neighborhood stores that act as points of sale. Folder names are kept as in
 production; folders that carried the client's name are shown as `...CONFIDENCIAL`.
 
 ## From source to model
