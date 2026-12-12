@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Generated sample data (recreate it with the data generator)
+projects/*/data-generator/output/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
