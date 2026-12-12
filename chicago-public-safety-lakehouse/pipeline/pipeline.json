@@ -1,0 +1,37 @@
+{
+  "name": "pl_chicago_safety_daily",
+  "properties": {
+    "activities": [
+      {
+        "name": "01_bronze",
+        "type": "TridentNotebook",
+        "dependsOn": []
+      },
+      {
+        "name": "02_silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "01_bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "03_gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "02_silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "schedule": "Daily 06:00 America/Chicago"
+  }
+}
