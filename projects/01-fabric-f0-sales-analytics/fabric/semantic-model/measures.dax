@@ -1,0 +1,44 @@
+// Measures for the "sm_sales" Direct Lake semantic model.
+// Create them in a measures table (for example "_Measures") from the model view in the Fabric web editor.
+
+// ---------- Sales ----------
+Net Sales = SUM ( gold_fact_sales[net_amount] )
+
+Gross Sales = SUM ( gold_fact_sales[gross_amount] )
+
+Discounts = SUM ( gold_fact_sales[discount_amount] )
+
+Cost = SUM ( gold_fact_sales[cost_amount] )
+
+Margin = SUM ( gold_fact_sales[margin_amount] )
+
+Margin % = DIVIDE ( [Margin], [Net Sales] )
+
+Units Sold = SUM ( gold_fact_sales[quantity] )
+
+Orders = DISTINCTCOUNT ( gold_fact_sales[order_id] )
+
+Average Order Value = DIVIDE ( [Net Sales], [Orders] )
+
+Discount % = DIVIDE ( [Discounts], [Gross Sales] )
+
+// ---------- Time intelligence ----------
+// gold_dim_date must be marked as the date table (column: date).
+Net Sales PY =
+CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( gold_dim_date[date] ) )
+
+Net Sales YoY % =
+DIVIDE ( [Net Sales] - [Net Sales PY], [Net Sales PY] )
+
+Net Sales YTD =
+TOTALYTD ( [Net Sales], gold_dim_date[date] )
+
+Margin PY =
+CALCULATE ( [Margin], SAMEPERIODLASTYEAR ( gold_dim_date[date] ) )
+
+// ---------- Ranking ----------
+Product Rank =
+RANKX ( ALL ( gold_dim_product[product_name] ), [Net Sales], , DESC, DENSE )
+
+Salesperson Rank =
+RANKX ( ALL ( gold_dim_salesperson[salesperson] ), [Net Sales], , DESC, DENSE )
