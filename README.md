@@ -16,8 +16,8 @@ it lands in Fabric, how it is transformed, how it is modeled and how people use 
 architecture, the code, the step by step guide and the decisions behind it, including cost.
 
 Most projects have a companion video on the YouTube playlist
-[Microsoft Fabric Projects](https://www.youtube.com/@onecoredata/playlists) (English) and
-[Proyectos de Microsoft Fabric](https://www.youtube.com/@onecoredata/playlists) (Spanish).
+[Microsoft Fabric Projects](https://www.youtube.com/playlist?list=PLN_xEmlF6Bbk) (English) and
+[Proyectos de Microsoft Fabric](https://www.youtube.com/playlist?list=PLVFcgPUzk-WI) (Spanish).
 
 ## Projects
 
