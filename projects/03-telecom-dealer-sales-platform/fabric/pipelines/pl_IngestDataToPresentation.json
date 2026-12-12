@@ -1,0 +1,116 @@
+{
+  "name": "pl_IngestDataToPresentation",
+  "properties": {
+    "description": "Trimmed export: activity graph only. Connection ids, workspace ids and recipients removed.",
+    "activities": [
+      {
+        "name": "lkp_Sources",
+        "type": "Lookup",
+        "typeProperties": {
+          "source": { "type": "SqlServerSource", "sqlReaderStoredProcedureName": "etl.usp_GetSourcesToLoad" },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "fe_Source",
+        "type": "ForEach",
+        "dependsOn": [{ "activity": "lkp_Sources", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "isSequential": true,
+          "items": { "value": "@activity('lkp_Sources').output.value", "type": "Expression" },
+          "activities": [
+            {
+              "name": "sp_Temp",
+              "type": "SqlServerStoredProcedure",
+              "typeProperties": {
+                "storedProcedureName": "@item().TempProcedure",
+                "storedProcedureParameters": { "PipelineRunId": { "value": "@pipeline().RunId", "type": "String" } }
+              }
+            },
+            {
+              "name": "sp_Prod",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [{ "activity": "sp_Temp", "dependencyConditions": ["Succeeded"] }],
+              "typeProperties": {
+                "storedProcedureName": "@item().ProdProcedure",
+                "storedProcedureParameters": { "PipelineRunId": { "value": "@pipeline().RunId", "type": "String" } }
+              }
+            },
+            {
+              "name": "sp_Delete",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [{ "activity": "sp_Prod", "dependencyConditions": ["Succeeded"] }],
+              "typeProperties": {
+                "storedProcedureName": "etl.usp_Delete_StagingAndTemp",
+                "storedProcedureParameters": {
+                  "PipelineRunId": { "value": "@pipeline().RunId", "type": "String" },
+                  "SourceName": { "value": "@item().SourceName", "type": "String" }
+                }
+              }
+            },
+            {
+              "name": "del_Files",
+              "type": "Delete",
+              "dependsOn": [{ "activity": "sp_Delete", "dependencyConditions": ["Succeeded"] }],
+              "typeProperties": { "folderPath": "@concat('Files/', item().LakehouseFolder)", "recursive": true }
+            },
+            {
+              "name": "mail_Fail_Temp",
+              "type": "Office365Outlook",
+              "dependsOn": [{ "activity": "sp_Temp", "dependencyConditions": ["Failed"] }],
+              "typeProperties": {
+                "to": "@item().NotifyTo",
+                "subject": "@concat('[ETL] FAILED sp_Temp ', item().SourceName)",
+                "body": "@activity('sp_Temp').error.message"
+              }
+            },
+            {
+              "name": "mail_Fail_Prod",
+              "type": "Office365Outlook",
+              "dependsOn": [{ "activity": "sp_Prod", "dependencyConditions": ["Failed"] }],
+              "typeProperties": {
+                "to": "@item().NotifyTo",
+                "subject": "@concat('[ETL] FAILED sp_Prod ', item().SourceName)",
+                "body": "@activity('sp_Prod').error.message"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "dwh_Load",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [{ "activity": "fe_Source", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": { "storedProcedureName": "dbo.usp_Load_All" }
+      },
+      {
+        "name": "refresh_Models",
+        "type": "SemanticModelRefresh",
+        "dependsOn": [{ "activity": "dwh_Load", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": { "datasets": ["sm_PuntoVenta", "sm_ComisionesCuentas"] }
+      },
+      {
+        "name": "lkp_Summary",
+        "type": "Lookup",
+        "dependsOn": [{ "activity": "refresh_Models", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderStoredProcedureName": "etl.usp_RunSummary",
+            "storedProcedureParameters": { "PipelineRunId": { "value": "@pipeline().RunId", "type": "String" } }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "mail_Success",
+        "type": "Office365Outlook",
+        "dependsOn": [{ "activity": "lkp_Summary", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "subject": "[ETL] Weekly load completed",
+          "body": "@string(activity('lkp_Summary').output.value)"
+        }
+      }
+    ]
+  }
+}
