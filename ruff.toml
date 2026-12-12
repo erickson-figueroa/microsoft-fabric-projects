@@ -1,0 +1,5 @@
+line-length = 120
+builtins = ["spark", "display", "notebookutils", "mssparkutils"]   # provided by Fabric notebooks
+
+[lint]
+select = ["E", "F", "W"]

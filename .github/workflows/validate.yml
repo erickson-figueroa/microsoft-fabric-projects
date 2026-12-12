@@ -1,0 +1,34 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install ruff pyarrow
+
+      - name: Lint Python
+        run: ruff check projects
+
+      - name: Notebooks are valid JSON
+        run: |
+          for nb in $(find projects -name "*.ipynb"); do
+            python -c "import json, sys; json.load(open(sys.argv[1]))" "$nb" && echo "ok  $nb"
+          done
+
+      - name: Data generators stay within the row budget
+        run: |
+          for gen in projects/*/data-generator/generate_sales_data.py; do
+            python "$gen" --output "$RUNNER_TEMP/$(basename "$(dirname "$(dirname "$gen")")")"
+          done
