@@ -39,7 +39,8 @@ REGIONS = [
 ]
 
 FIRST_NAMES = ["Ana", "Luis", "Maria", "James", "Sofia", "David", "Laura", "Daniel", "Elena", "Mark", "Carmen", "Paul"]
-LAST_NAMES = ["Torres", "Smith", "Garcia", "Brown", "Lopez", "Wilson", "Martin", "Clark", "Reyes", "Lee", "Diaz", "Hall"]
+LAST_NAMES = ["Torres", "Smith", "Garcia", "Brown", "Lopez", "Wilson",
+              "Martin", "Clark", "Reyes", "Lee", "Diaz", "Hall"]
 
 CATALOG = {
     "Camping": {"Tents": (120, 420), "Sleeping Bags": (45, 180), "Stoves": (35, 140)},
@@ -136,7 +137,10 @@ def build(until: str, rnd: random.Random) -> dict[str, list[dict]]:
             channel = "Online" if customer["segment"] == "Online" else rnd.choice(CHANNELS)
             for _ in range(min(rnd.choice([1, 1, 1, 2, 2, 3]), target_lines - lines_this_month)):
                 product = rnd.choice(products)
-                discount = rnd.choice([0, 0, 0, 0.05, 0.1, 0.15]) if customer["segment"] == "Wholesale" else rnd.choice([0, 0, 0, 0.05])
+                if customer["segment"] == "Wholesale":
+                    discount = rnd.choice([0, 0, 0, 0.05, 0.1, 0.15])
+                else:
+                    discount = rnd.choice([0, 0, 0, 0.05])
                 sales.append({
                     "order_line_id": line_id,
                     "order_id": order_id,
