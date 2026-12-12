@@ -5,7 +5,7 @@
 <h1 align="center">Microsoft Fabric Projects</h1>
 
 <p align="center"><b>Microsoft Fabric Architecture, AI-Ready.</b><br>
-Real data engineering projects built end to end on Microsoft Fabric by Erickson Figueroa, OneCore Data.</p>
+Real data engineering projects built end to end on Microsoft Fabric</p>
 
 ---
 
