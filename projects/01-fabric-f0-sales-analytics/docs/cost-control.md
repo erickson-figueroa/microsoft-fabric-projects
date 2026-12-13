@@ -30,7 +30,7 @@ OneLake keeps only what people query: the silver and gold tables.
 ## How to measure the real cost
 
 1. Install the **Microsoft Fabric Capacity Metrics** app and connect it to the F0 capacity. It shows the CU
-   consumption per item and per operation (notebooks, pipeline, semantic model, report queries).
+   consumption per item and per operation (Spark jobs, pipeline, semantic model, report queries).
 2. In the Azure portal, open **Cost Management** for the resource group `rg-fabric-f0-sales` and filter by the last
    30 days. It shows the F0 charges and the storage account charges.
 3. Record the numbers in the table below after each test period.

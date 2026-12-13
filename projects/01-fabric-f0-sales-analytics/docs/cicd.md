@@ -2,7 +2,7 @@
 
 Two pieces work together:
 
-1. **Fabric Git integration** keeps the workspace items (notebooks, lakehouse, semantic model, report, pipeline)
+1. **Fabric Git integration** keeps the workspace items (Spark Job Definitions, lakehouse, semantic model, report, pipeline)
    versioned in this GitHub repository.
 2. **A Fabric deployment pipeline** promotes the tested items from the development workspace to production.
 
@@ -33,7 +33,8 @@ you would from any editor.
 
 1. In Fabric, create the deployment pipeline `dp_sales` with two stages: **Development** and **Production**.
 2. Assign `ws-sales-dev` to Development and `ws-sales-prod` to Production.
-3. Add **deployment rules** in Production so the semantic model and the notebooks point to the production lakehouse.
+3. Add **deployment rules** in Production so the semantic model points to the production lakehouse. After the first deployment, check that each Spark Job
+   Definition in Production uses the production `lh_sales` as its default lakehouse.
 4. Select **Deploy** to promote. Compare stages before each deployment to see exactly what will change.
 
 ## 3. Validation on every push (GitHub Actions)
@@ -41,7 +42,7 @@ you would from any editor.
 `.github/workflows/validate.yml` at the root of this repository runs on every push and pull request:
 
 - Lints the Python code with `ruff`.
-- Checks that every notebook is valid JSON.
+- Checks that every Spark job compiles.
 - Runs the data generator and confirms it stays under 2,000 rows.
 
 ## Working agreement

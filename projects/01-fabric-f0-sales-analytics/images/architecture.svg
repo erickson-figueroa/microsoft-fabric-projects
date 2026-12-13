@@ -41,13 +41,13 @@
 <rect x="780" y="260" width="160" height="150" rx="12" fill="#ffffff"/>
 <rect x="780" y="260" width="160" height="8" rx="4" fill="#336eb6"/>
 <text x="860.0" y="298" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">Silver</text>
-<text x="860.0" y="322" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Spark SQL</text>
+<text x="860.0" y="322" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Spark job · SQL</text>
 <text x="860.0" y="342" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">MERGE incremental</text>
 <text x="860.0" y="362" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">5 Delta tables</text>
 <rect x="965" y="260" width="160" height="150" rx="12" fill="#ffffff"/>
 <rect x="965" y="260" width="160" height="8" rx="4" fill="#336eb6"/>
 <text x="1045.0" y="298" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">Gold</text>
-<text x="1045.0" y="322" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Spark SQL</text>
+<text x="1045.0" y="322" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Spark job · SQL</text>
 <text x="1045.0" y="342" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">star schema</text>
 <text x="1045.0" y="362" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">1 fact, 4 dims</text>
 <rect x="1170" y="260" width="170" height="150" rx="12" fill="#ffffff"/>

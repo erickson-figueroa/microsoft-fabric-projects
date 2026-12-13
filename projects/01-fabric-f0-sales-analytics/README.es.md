@@ -25,9 +25,9 @@ que corre, y cuánto cuesta de verdad?**
 | Datos demo | Generador con semilla fija, 1.899 filas en 5 tablas, un archivo de ventas por mes | [data-generator](data-generator/) |
 | Almacenamiento crudo | Cuenta ADLS Gen2 sin acceso público, solo Entra ID, desplegada con Bicep | [infra](infra/) |
 | Ingesta | Shortcut de OneLake: Fabric lee los archivos donde están, sin copiarlos | [paso 4](docs/step-by-step.md#4-create-the-lakehouse-and-the-onelake-shortcut) |
-| Silver | Spark SQL, tipos y limpieza, ventas cargadas de forma incremental con `MERGE` | [nb_01_silver](fabric/notebooks/nb_01_silver.ipynb) |
-| Gold | Modelo estrella: una tabla de hechos y cuatro dimensiones | [nb_02_gold](fabric/notebooks/nb_02_gold.ipynb) |
-| Calidad de datos | Siete controles registrados en cada corrida; si uno falla, el pipeline se detiene | [nb_03_quality](fabric/notebooks/nb_03_quality.ipynb) |
+| Silver | Spark SQL, tipos y limpieza, ventas cargadas de forma incremental con `MERGE` | [sjd_01_silver](fabric/spark-jobs/sjd_01_silver.py) |
+| Gold | Modelo estrella: una tabla de hechos y cuatro dimensiones | [sjd_02_gold](fabric/spark-jobs/sjd_02_gold.py) |
+| Calidad de datos | Siete controles registrados en cada corrida; si uno falla, el pipeline se detiene | [sjd_03_quality](fabric/spark-jobs/sjd_03_quality.py) |
 | Modelo semántico | Direct Lake, medidas DAX, inteligencia de tiempo, seguridad por región | [semantic-model](fabric/semantic-model/) |
 | Reporte | Páginas de resumen y de equipo comercial en Power BI | [report.md](docs/report.md) |
 | IA | Copilot en Power BI y un data agent de Fabric sobre las tablas gold | [report.md](docs/report.md#copilot) |

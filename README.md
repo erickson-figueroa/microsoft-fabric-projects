@@ -36,7 +36,7 @@ projects/NN-project-name/
 ├── images/            Architecture diagram and screenshots
 ├── data-generator/    Script that creates the demo data (no real customer data is ever used)
 ├── infra/             Azure resources as code
-└── fabric/            Notebooks, Spark SQL, semantic model measures and pipeline definition
+└── fabric/            Spark jobs, Spark SQL, semantic model measures and pipeline definition
 ```
 
 ## Principles
