@@ -1,4 +1,4 @@
-# 02. Sales analytics on a Microsoft Fabric F0 capacity
+# 01. Sales analytics on a Microsoft Fabric F0 capacity
 
 [Leer en español](README.es.md)
 
