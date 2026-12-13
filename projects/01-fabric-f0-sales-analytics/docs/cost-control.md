@@ -27,6 +27,17 @@ Keeping it in your own storage account means:
 
 OneLake keeps only what people query: the silver and gold tables.
 
+## Budget with email alerts
+
+Spending limits in Fabric protect each category. A budget in Azure Cost Management watches the whole subscription,
+so it also covers the storage account and anything else you create there.
+
+- Scope: the subscription. Reset period: monthly. Amount: 30 CAD.
+- Alerts on actual cost at 50 %, 80 % and 100 %, sent by email.
+- A budget never stops a resource. It only warns you, so keep the Fabric spending limits too.
+
+Azure portal → your subscription → Budgets → Add → name, monthly, amount → Next → alert conditions → email → Create.
+
 ## How to measure the real cost
 
 1. Install the **Microsoft Fabric Capacity Metrics** app and connect it to the F0 capacity. It shows the CU
