@@ -27,6 +27,12 @@ jobs:
             python -c "import json, sys; json.load(open(sys.argv[1]))" "$nb" && echo "ok  $nb"
           done
 
+      - name: Spark jobs compile
+        run: |
+          for job in $(find projects -path "*spark-jobs*" -name "*.py"); do
+            python -m py_compile "$job" && echo "ok  $job"
+          done
+
       - name: Data generators stay within the row budget
         run: |
           for gen in projects/*/data-generator/generate_sales_data.py; do

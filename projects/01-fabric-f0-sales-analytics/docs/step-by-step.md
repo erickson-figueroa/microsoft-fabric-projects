@@ -69,31 +69,37 @@ container `sales-raw` and gives your user the *Storage Blob Data Contributor* ro
 
 ## 5. Load silver and gold with Spark SQL
 
-Import the notebooks from `fabric/notebooks` (**Import > Notebook > From this computer**) and attach `lh_sales` as
-the default lakehouse of each one.
+The ETL runs as three Spark Job Definitions. For each file in `fabric/spark-jobs`:
 
-1. Run `nb_01_silver`. It cleans the reference tables and loads `silver_sales` with `MERGE`.
-2. Run `nb_02_gold`. It builds the star schema: `gold_dim_date`, `gold_dim_customer`, `gold_dim_product`,
+1. In `ws-sales-dev`, select **New item > Spark Job Definition** and name it like the file (`sjd_01_silver`, ...).
+2. Language **PySpark (Python)**. Upload the file as the **main definition file**.
+3. Under **Lakehouse reference**, add `lh_sales` as the default lakehouse.
+4. Select **Run** and follow it in **Monitor**.
+
+Run them in order:
+
+1. `sjd_01_silver` cleans the reference tables and loads `silver_sales` with `MERGE`.
+2. `sjd_02_gold` builds the star schema: `gold_dim_date`, `gold_dim_customer`, `gold_dim_product`,
    `gold_dim_salesperson` and `gold_fact_sales`.
 
-**Check:** the last cell of `nb_01_silver` lists one row per monthly file, January 2025 to October 2026,
-1,616 order lines in total.
+**Check:** the log of `sjd_01_silver` lists one row per monthly file, January 2025 to October 2026, and ends with
+`silver_sales: 1616 order lines`.
 
 ### Incremental load
 
-Generate the full data set (adds November 2026), upload again and rerun `nb_01_silver`:
+Generate the full data set (adds November 2026), upload again and rerun `sjd_01_silver`:
 
 ```bash
 python generate_sales_data.py
 ../infra/upload_data.sh <unique-storage-name>
 ```
 
-**Check:** `silver_sales` now has 1,692 rows. Run the notebook once more: it is still 1,692, nothing is duplicated.
+**Check:** `silver_sales` now has 1,692 rows. Run the job once more: it is still 1,692, nothing is duplicated.
 
 ## 6. Add the data quality checks
 
-Run `nb_03_quality`. It runs seven checks (row counts, duplicates, orphan keys, negative quantities, missing keys)
-and appends the results to `audit_quality_log`. If any check fails, the notebook stops with an error.
+Run `sjd_03_quality`. It runs seven checks (row counts, duplicates, orphan keys, negative quantities, missing keys)
+and appends the results to `audit_quality_log`. If any check fails, the job ends with an error.
 
 **Check:** the output says `All 7 checks passed`.
 
@@ -121,7 +127,7 @@ Fabric data agent over the gold tables to answer questions in plain language.
 
 ## 10. Automate with a pipeline
 
-Create `pl_sales_daily` as described in [pipeline.md](../fabric/pipeline/pipeline.md): the three notebooks, the
+Create `pl_sales_daily` as described in [pipeline.md](../fabric/pipeline/pipeline.md): the three Spark jobs, the
 semantic model refresh, a failure alert and a daily schedule.
 
 **Check:** a manual run ends with every activity in green.

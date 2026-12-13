@@ -25,9 +25,9 @@ what does it really cost?**
 | Demo data | Seeded generator, 1,899 rows across 5 tables, one sales file per month | [data-generator](data-generator/) |
 | Raw storage | ADLS Gen2 account, no public access, Entra ID only, deployed with Bicep | [infra](infra/) |
 | Ingestion | OneLake shortcut: Fabric reads the raw files in place, nothing is copied | [step 4](docs/step-by-step.md#4-create-the-lakehouse-and-the-onelake-shortcut) |
-| Silver | Spark SQL, typed and cleaned, sales loaded incrementally with `MERGE` | [nb_01_silver](fabric/notebooks/nb_01_silver.ipynb) |
-| Gold | Star schema: one fact table and four dimensions | [nb_02_gold](fabric/notebooks/nb_02_gold.ipynb) |
-| Data quality | Seven checks logged on every run; a failure stops the pipeline | [nb_03_quality](fabric/notebooks/nb_03_quality.ipynb) |
+| Silver | Spark SQL, typed and cleaned, sales loaded incrementally with `MERGE` | [sjd_01_silver](fabric/spark-jobs/sjd_01_silver.py) |
+| Gold | Star schema: one fact table and four dimensions | [sjd_02_gold](fabric/spark-jobs/sjd_02_gold.py) |
+| Data quality | Seven checks logged on every run; a failure stops the pipeline | [sjd_03_quality](fabric/spark-jobs/sjd_03_quality.py) |
 | Semantic model | Direct Lake, DAX measures, time intelligence, row level security | [semantic-model](fabric/semantic-model/) |
 | Report | Power BI overview and sales team pages | [report.md](docs/report.md) |
 | AI | Copilot in Power BI and a Fabric data agent over the gold tables | [report.md](docs/report.md#copilot) |
@@ -80,7 +80,7 @@ Requirements: an Azure subscription, a Fabric enabled Microsoft Entra ID account
 ├── data-generator/      generate_sales_data.py, requirements.txt
 ├── infra/               main.bicep, deploy.sh, upload_data.sh, teardown.sh
 ├── fabric/
-│   ├── notebooks/       nb_01_silver, nb_02_gold, nb_03_quality
+│   ├── spark-jobs/      sjd_01_silver, sjd_02_gold, sjd_03_quality (Spark Job Definitions)
 │   ├── semantic-model/  model.md, measures.dax
 │   └── pipeline/        pipeline.md
 ├── docs/                step-by-step, architecture, F0 setup, cost control, report, CI/CD, decisions
