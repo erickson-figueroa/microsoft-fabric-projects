@@ -49,7 +49,7 @@ jobs:
           dbt build --profiles-dir ../ci
           python -c "
           import duckdb, os
-          rows = duckdb.connect(os.environ['DBT_DUCKDB_PATH']).sql('select count(*) from marts.fct_trips').fetchone()[0]
+          rows = duckdb.connect(os.environ['DBT_DUCKDB_PATH']).execute('select count(*) from marts.fct_trips').fetchone()[0]
           assert rows == 5989, rows
           print(f'fct_trips: {rows} rows, as expected')"
 
