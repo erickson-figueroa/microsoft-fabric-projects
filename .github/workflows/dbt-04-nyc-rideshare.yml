@@ -1,0 +1,73 @@
+name: dbt 04 · NYC rideshare
+
+on:
+  pull_request:
+    paths: ["projects/04-nyc-rideshare-dbt-platform/**"]
+  push:
+    branches: [main]
+    paths: ["projects/04-nyc-rideshare-dbt-platform/**"]
+  workflow_dispatch:
+
+env:
+  PROJECT: projects/04-nyc-rideshare-dbt-platform
+
+jobs:
+  test:
+    name: dbt build on a sample
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install "dbt-core~=1.11" dbt-duckdb duckdb
+
+      - name: Load August into bronze and build everything
+        working-directory: ${{ env.PROJECT }}/dbt
+        env:
+          DBT_DUCKDB_PATH: ${{ runner.temp }}/ci.duckdb
+        run: |
+          python ../ci/build_bronze_duckdb.py --db "$DBT_DUCKDB_PATH" ../ci/sample/fhvhv_tripdata_2026-08.parquet
+          dbt build --profiles-dir ../ci
+
+      - name: Add September and build again (incremental load)
+        working-directory: ${{ env.PROJECT }}/dbt
+        env:
+          DBT_DUCKDB_PATH: ${{ runner.temp }}/ci.duckdb
+        run: |
+          python ../ci/build_bronze_duckdb.py --db "$DBT_DUCKDB_PATH" ../ci/sample/fhvhv_tripdata_2026-09.parquet
+          dbt build --profiles-dir ../ci
+
+      - name: Run again, nothing may be duplicated
+        working-directory: ${{ env.PROJECT }}/dbt
+        env:
+          DBT_DUCKDB_PATH: ${{ runner.temp }}/ci.duckdb
+        run: |
+          dbt build --profiles-dir ../ci
+          python -c "
+          import duckdb, os
+          rows = duckdb.connect(os.environ['DBT_DUCKDB_PATH']).sql('select count(*) from marts.fct_trips').fetchone()[0]
+          assert rows == 5989, rows
+          print(f'fct_trips: {rows} rows, as expected')"
+
+  publish:
+    name: Publish the dbt project for the Fabric dbt job
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # The Fabric dbt job needs dbt_project.yml at the root of the branch it reads,
+      # so the dbt folder is published on its own branch.
+      - name: Push the dbt folder to the dbt/04-nyc-rideshare branch
+        run: |
+          git subtree split --prefix "$PROJECT/dbt" -b dbt-release
+          git push --force origin dbt-release:dbt/04-nyc-rideshare

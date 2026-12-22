@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: Ride-hailing companies (Uber, Lyft, and the license holders that no longer report).
+    columns:
+      - name: company_key
+        data_tests: [unique, not_null]
+
+  - name: dim_zone
+    description: The 265 TLC taxi zones with borough and service zone.
+    columns:
+      - name: zone_key
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: Calendar, one row per day with trips. Monday is day 1.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: fct_trips
+    description: One row per valid trip. Grain is the trip.
+    columns:
+      - name: company_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_company'), field: company_key}
+      - name: pickup_zone_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_zone'), field: zone_key}
+      - name: dropoff_zone_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_zone'), field: zone_key}
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_key}
+      - name: base_fare
+        data_tests: [non_negative]
+      - name: driver_pay
+        data_tests: [non_negative]
+      - name: tips
+        data_tests: [non_negative]
+      - name: wait_minutes
+        data_tests: [non_negative]
+
+  - name: fct_trips_hourly
+    description: Trips and money summed by day, hour, pickup zone and company.
+    data_tests:
+      - dbt_hourly_matches_trips
+    columns:
+      - name: trips
+        data_tests: [not_null]

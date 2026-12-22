@@ -1,0 +1,66 @@
+// Measures for the "sm_rideshare" Direct Lake semantic model.
+// Create them in a measures table (for example "_Measures") from the model view in the Fabric web editor.
+
+// ---------- Volume ----------
+Trips = SUM ( fct_trips_hourly[trips] )
+
+Trip Miles = SUM ( fct_trips_hourly[trip_miles] )
+
+Market Share % =
+DIVIDE ( [Trips], CALCULATE ( [Trips], REMOVEFILTERS ( dim_company ) ) )
+
+Airport Trips % = DIVIDE ( SUM ( fct_trips_hourly[airport_trips] ), [Trips] )
+
+Shared Trips % = DIVIDE ( SUM ( fct_trips_hourly[shared_trips] ), [Trips] )
+
+// ---------- Money ----------
+Base Fare = SUM ( fct_trips_hourly[base_fare] )
+
+Taxes and Fees = SUM ( fct_trips_hourly[taxes_and_fees] )
+
+Tips = SUM ( fct_trips_hourly[tips] )
+
+Rider Total = SUM ( fct_trips_hourly[rider_total] )
+
+Driver Pay = SUM ( fct_trips_hourly[driver_pay] )
+
+Platform Margin = SUM ( fct_trips_hourly[platform_margin] )
+
+// share of the base fare that goes to the driver
+Driver Share % = DIVIDE ( [Driver Pay], [Base Fare] )
+
+// share of the base fare the platform keeps (estimate, before the platform's own costs)
+Platform Take % = DIVIDE ( [Platform Margin], [Base Fare] )
+
+Average Fare = DIVIDE ( [Base Fare], [Trips] )
+
+Average Driver Pay = DIVIDE ( [Driver Pay], [Trips] )
+
+Fare per Mile = DIVIDE ( [Base Fare], [Trip Miles] )
+
+Tipped Trips % = DIVIDE ( SUM ( fct_trips_hourly[tipped_trips] ), [Trips] )
+
+// ---------- Service ----------
+// average minutes from the request to the pickup, only for trips with a valid request time
+Average Wait (min) =
+DIVIDE ( SUM ( fct_trips_hourly[wait_minutes] ), SUM ( fct_trips_hourly[trips_with_wait] ) )
+
+Average Trip (min) = DIVIDE ( SUM ( fct_trips_hourly[trip_minutes] ), [Trips] )
+
+// ---------- Month over month ----------
+Trips Previous Month =
+CALCULATE ( [Trips], DATEADD ( dim_date[date_key], -1, MONTH ) )
+
+Trips MoM % = DIVIDE ( [Trips] - [Trips Previous Month], [Trips Previous Month] )
+
+Platform Take Previous Month =
+CALCULATE ( [Platform Take %], DATEADD ( dim_date[date_key], -1, MONTH ) )
+
+// ---------- Data quality ----------
+Checked Trips = SUM ( audit_trip_quality[trips] )
+
+Valid Trips % =
+DIVIDE (
+    CALCULATE ( [Checked Trips], audit_trip_quality[check_result] = "valid" ),
+    [Checked Trips]
+)

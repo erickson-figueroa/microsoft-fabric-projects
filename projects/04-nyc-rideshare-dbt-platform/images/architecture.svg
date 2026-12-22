@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cfd1d3"/></marker></defs>
+<rect width="1600" height="1000" fill="#243e80"/>
+<text x="40" y="62" font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="start">Ride-hailing marketplace analytics with dbt on Microsoft Fabric</text>
+<text x="40" y="98" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#cfd1d3" text-anchor="start">Every Uber and Lyft trip in New York City, about 20 million a month. Spark loads it, dbt models and tests it, Power BI reads it in Direct Lake.</text>
+<rect x="40" y="140" width="250" height="470" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#336eb6" stroke-width="2"/>
+<text x="60" y="174" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="start">SOURCE</text>
+<rect x="60" y="200" width="210" height="130" rx="12" fill="#ffffff"/>
+<rect x="60" y="200" width="210" height="7" rx="3" fill="#d08b2a"/>
+<text x="165.0" y="236" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">NYC TLC</text>
+<text x="165.0" y="260" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">High Volume For-Hire</text>
+<text x="165.0" y="280" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">trip records</text>
+<text x="165.0" y="300" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Parquet, monthly</text>
+<rect x="60" y="350" width="210" height="110" rx="12" fill="#ffffff"/>
+<rect x="60" y="350" width="210" height="7" rx="3" fill="#336eb6"/>
+<text x="165.0" y="386" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">Real companies</text>
+<text x="165.0" y="410" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Uber (HV0003)</text>
+<text x="165.0" y="430" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Lyft (HV0005)</text>
+<text x="165" y="500" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#f3cc3e" text-anchor="middle">~20 M trips / month</text>
+<text x="165" y="522" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#cfd1d3" text-anchor="middle">~500 MB per file</text>
+<rect x="320" y="140" width="330" height="470" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#336eb6" stroke-width="2"/>
+<text x="340" y="174" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="start">LAKEHOUSE  lh_rideshare</text>
+<rect x="340" y="200" width="290" height="120" rx="12" fill="#ffffff"/>
+<rect x="340" y="200" width="290" height="7" rx="3" fill="#d08b2a"/>
+<text x="485.0" y="236" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">sjd_01_ingest</text>
+<text x="485.0" y="260" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Spark Job Definition · Python</text>
+<text x="485.0" y="280" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">download only new months</text>
+<text x="485.0" y="300" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">→ Files/raw/tlc/fhvhv</text>
+<rect x="340" y="345" width="290" height="120" rx="12" fill="#ffffff"/>
+<rect x="340" y="345" width="290" height="7" rx="3" fill="#d08b2a"/>
+<text x="485.0" y="381" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">sjd_02_bronze</text>
+<text x="485.0" y="405" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Spark Job Definition · PySpark</text>
+<text x="485.0" y="425" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Delta, partition by month</text>
+<text x="485.0" y="445" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">replace month, never append twice</text>
+<rect x="340" y="490" width="290" height="100" rx="12" fill="#ffffff"/>
+<rect x="340" y="490" width="290" height="7" rx="3" fill="#f3cc3e"/>
+<text x="485.0" y="526" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">bronze_fhvhv_trips</text>
+<text x="485.0" y="550" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Delta table, raw columns</text>
+<text x="485.0" y="570" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">+ trip_month, source_file</text>
+<rect x="680" y="140" width="500" height="470" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#f3cc3e" stroke-width="2"/>
+<text x="700" y="174" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="start">WAREHOUSE  wh_rideshare  ·  dbt job  (T-SQL)</text>
+<rect x="700" y="200" width="220" height="110" rx="12" fill="#ffffff"/>
+<rect x="700" y="200" width="220" height="7" rx="3" fill="#336eb6"/>
+<text x="810.0" y="236" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">staging</text>
+<text x="810.0" y="260" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">stg_tlc__hvfhv_trips</text>
+<text x="810.0" y="280" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">names and types</text>
+<rect x="940" y="200" width="220" height="110" rx="12" fill="#ffffff"/>
+<rect x="940" y="200" width="220" height="7" rx="3" fill="#336eb6"/>
+<text x="1050.0" y="236" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">intermediate</text>
+<text x="1050.0" y="260" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">validated: reject_reason</text>
+<text x="1050.0" y="280" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">enriched: business measures</text>
+<rect x="700" y="335" width="220" height="120" rx="12" fill="#ffffff"/>
+<rect x="700" y="335" width="220" height="7" rx="3" fill="#f3cc3e"/>
+<text x="810.0" y="371" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">marts</text>
+<text x="810.0" y="395" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">fct_trips (incremental)</text>
+<text x="810.0" y="415" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">fct_trips_hourly</text>
+<text x="810.0" y="435" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">dim_date · zone · company</text>
+<rect x="940" y="335" width="220" height="120" rx="12" fill="#ffffff"/>
+<rect x="940" y="335" width="220" height="7" rx="3" fill="#336eb6"/>
+<text x="1050.0" y="371" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">audit + seeds</text>
+<text x="1050.0" y="395" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">audit_trip_quality</text>
+<text x="1050.0" y="415" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">taxi_zones</text>
+<text x="1050.0" y="435" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">hvfhs_companies</text>
+<rect x="700" y="480" width="460" height="110" rx="12" fill="#f3cc3e" fill-opacity="0.12" stroke="#f3cc3e" stroke-width="1.5"/>
+<text x="930" y="515" font-family="Montserrat, Arial, sans-serif" font-size="17" font-weight="700" fill="#f3cc3e" text-anchor="middle">33 tests on every build</text>
+<text x="930" y="542" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#fff" text-anchor="middle">unique · not_null · relationships · non_negative</text>
+<text x="930" y="564" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#fff" text-anchor="middle">valid share ≥ 95% · driver pay share · hourly = detail</text>
+<rect x="1210" y="140" width="350" height="470" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#336eb6" stroke-width="2"/>
+<text x="1230" y="174" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="start">POWER BI</text>
+<rect x="1230" y="200" width="310" height="110" rx="12" fill="#ffffff"/>
+<rect x="1230" y="200" width="310" height="7" rx="3" fill="#f3cc3e"/>
+<text x="1385.0" y="236" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">sm_rideshare</text>
+<text x="1385.0" y="260" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Direct Lake semantic model</text>
+<text x="1385.0" y="280" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">DAX measures</text>
+<rect x="1230" y="335" width="310" height="120" rx="12" fill="#ffffff"/>
+<rect x="1230" y="335" width="310" height="7" rx="3" fill="#d08b2a"/>
+<text x="1385.0" y="371" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">rpt_rideshare</text>
+<text x="1385.0" y="395" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Market · Driver economics</text>
+<text x="1385.0" y="415" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">Service · Data quality</text>
+<rect x="1230" y="480" width="310" height="110" rx="12" fill="#ffffff"/>
+<rect x="1230" y="480" width="310" height="7" rx="3" fill="#336eb6"/>
+<text x="1385.0" y="516" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700" fill="#243e80" text-anchor="middle">Copilot</text>
+<text x="1385.0" y="540" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">questions in plain language</text>
+<text x="1385.0" y="560" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#3d4a66" text-anchor="middle">over the same measures</text>
+<line x1="270" y1="265" x2="338" y2="262" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="485" y1="320" x2="485" y2="343" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="485" y1="465" x2="485" y2="488" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="630" y1="540" x2="698" y2="255" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="920" y1="255" x2="938" y2="255" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1050" y1="310" x2="815" y2="333" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="938" y1="395" x2="922" y2="395" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1182" y1="395" x2="1228" y2="262" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1385" y1="310" x2="1385" y2="333" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1385" y1="455" x2="1385" y2="478" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="640" width="1520" height="150" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#d08b2a" stroke-width="2"/>
+<text x="60" y="674" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="start">ORCHESTRATION  ·  pl_rideshare_monthly</text>
+<rect x="70" y="690" width="230" height="56" rx="10" fill="#ffffff"/>
+<text x="185" y="724" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">sjd_01_ingest</text>
+<line x1="302" y1="718" x2="358" y2="718" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="360" y="690" width="230" height="56" rx="10" fill="#ffffff"/>
+<text x="475" y="724" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">sjd_02_bronze</text>
+<line x1="592" y1="718" x2="648" y2="718" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="650" y="690" width="230" height="56" rx="10" fill="#ffffff"/>
+<text x="765" y="724" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">Wait 60 s</text>
+<line x1="882" y1="718" x2="938" y2="718" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="940" y="690" width="230" height="56" rx="10" fill="#ffffff"/>
+<text x="1055" y="724" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">dbt job: build</text>
+<line x1="1172" y1="718" x2="1228" y2="718" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1230" y="690" width="230" height="56" rx="10" fill="#ffffff"/>
+<text x="1345" y="724" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">Refresh model</text>
+<text x="70" y="775" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#cfd1d3" text-anchor="start">Monthly on the 20th · stops at the first error · email alert on failure</text>
+<rect x="40" y="815" width="1520" height="150" rx="18" fill="#ffffff" fill-opacity="0.05" stroke="#336eb6" stroke-width="2"/>
+<text x="60" y="849" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="start">CI/CD</text>
+<rect x="70" y="862" width="230" height="70" rx="10" fill="#ffffff"/>
+<text x="185" y="890" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">Pull request</text>
+<text x="185" y="912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#3d4a66" text-anchor="middle">GitHub</text>
+<line x1="302" y1="897" x2="358" y2="897" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="360" y="862" width="230" height="70" rx="10" fill="#ffffff"/>
+<text x="475" y="890" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">dbt build on DuckDB</text>
+<text x="475" y="912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#3d4a66" text-anchor="middle">6,000 real trips · incremental · rerun</text>
+<line x1="592" y1="897" x2="648" y2="897" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="650" y="862" width="230" height="70" rx="10" fill="#ffffff"/>
+<text x="765" y="890" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">Publish branch</text>
+<text x="765" y="912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#3d4a66" text-anchor="middle">dbt/04-nyc-rideshare</text>
+<line x1="882" y1="897" x2="938" y2="897" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="940" y="862" width="230" height="70" rx="10" fill="#ffffff"/>
+<text x="1055" y="890" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">Fabric dbt job</text>
+<text x="1055" y="912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#3d4a66" text-anchor="middle">reads the tested branch</text>
+<line x1="1172" y1="897" x2="1228" y2="897" stroke="#cfd1d3" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1230" y="862" width="230" height="70" rx="10" fill="#ffffff"/>
+<text x="1345" y="890" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#243e80" text-anchor="middle">Deployment pipeline</text>
+<text x="1345" y="912" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#3d4a66" text-anchor="middle">dev → prod</text>
+<text x="1560" y="990" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#cfd1d3" text-anchor="end">OneCore Data · Microsoft Fabric Architecture, AI-Ready.</text>
+</svg>

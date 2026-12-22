@@ -1,0 +1,37 @@
+name: nyc_rideshare
+version: "1.0.0"
+config-version: 2
+profile: nyc_rideshare
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Data quality limits, kept in one place so the business can review them.
+vars:
+  bronze_database: lh_rideshare      # Fabric lakehouse that holds the bronze table
+  max_trip_miles: 200
+  min_trip_seconds: 60
+  max_trip_seconds: 14400            # 4 hours
+
+models:
+  nyc_rideshare:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    audit:
+      +schema: audit
+      +materialized: table
+
+seeds:
+  nyc_rideshare:
+    +schema: reference

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_tlc__hvfhv_trips
+    description: Trips from bronze with readable names and fixed types. Same row count as bronze.
+    columns:
+      - name: hvfhs_license_num
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hvfhs_companies')
+                field: hvfhs_license_num
+      - name: pickup_datetime
+        data_tests: [not_null]
+      - name: trip_month
+        data_tests: [not_null]

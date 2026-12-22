@@ -1,0 +1,8 @@
+# Profile for the pull request checks: dbt runs the whole project on DuckDB with the sample in ci/sample.
+nyc_rideshare:
+  target: ci
+  outputs:
+    ci:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'ci.duckdb') }}"
+      threads: 4
