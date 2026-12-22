@@ -1,0 +1,24 @@
+version: 2
+
+seeds:
+  - name: taxi_zones
+    description: TLC taxi zone lookup. One row per zone, with its borough and service zone.
+    config:
+      column_types:
+        location_id: int
+        borough: varchar(30)
+        zone_name: varchar(60)
+        service_zone: varchar(20)
+    columns:
+      - name: location_id
+        data_tests: [unique, not_null]
+
+  - name: hvfhs_companies
+    description: High volume for-hire license numbers and the company that holds each one.
+    config:
+      column_types:
+        hvfhs_license_num: varchar(10)
+        company_name: varchar(20)
+    columns:
+      - name: hvfhs_license_num
+        data_tests: [unique, not_null]

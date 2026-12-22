@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw trips loaded by the Spark job into the Fabric lakehouse, exactly as TLC publishes them.
+    # On Fabric the Warehouse reads the lakehouse table through a cross-database query.
+    database: "{{ var('bronze_database') if target.type == 'fabric' else target.database }}"
+    schema: dbo
+    tables:
+      - name: bronze_fhvhv_trips
+        description: >
+          NYC TLC High Volume For-Hire Vehicle trip records (Uber, Lyft and others), one row per trip,
+          plus three load columns added by the Spark job: trip_month, source_file and ingested_at.
+        loaded_at_field: ingested_at
+        columns:
+          - name: hvfhs_license_num
+            data_tests: [not_null]
+          - name: pickup_datetime
+            data_tests: [not_null]
+          - name: trip_month
+            data_tests: [not_null]

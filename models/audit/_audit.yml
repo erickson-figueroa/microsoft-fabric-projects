@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: audit_trip_quality
+    description: Trips per month that passed or failed each data quality rule.
+    columns:
+      - name: check_result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['valid', 'pickup outside file month', 'dropoff before pickup', 'zero distance',
+                         'distance too long', 'trip too short', 'trip too long', 'no fare',
+                         'negative driver pay', 'unknown zone']
