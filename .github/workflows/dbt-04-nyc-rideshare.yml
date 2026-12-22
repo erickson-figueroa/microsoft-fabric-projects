@@ -2,10 +2,10 @@ name: dbt 04 · NYC rideshare
 
 on:
   pull_request:
-    paths: ["projects/04-nyc-rideshare-dbt-platform/**"]
+    paths: ["projects/04-nyc-rideshare-dbt-platform/**", ".github/workflows/dbt-04-nyc-rideshare.yml"]
   push:
     branches: [main]
-    paths: ["projects/04-nyc-rideshare-dbt-platform/**"]
+    paths: ["projects/04-nyc-rideshare-dbt-platform/**", ".github/workflows/dbt-04-nyc-rideshare.yml"]
   workflow_dispatch:
 
 env:
